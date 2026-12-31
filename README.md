@@ -164,7 +164,7 @@ cd clue
 ./mac/kur.sh
 ```
 
-This builds `Clue.app` into `~/Applications` and puts a shortcut on your Desktop. The app runs from the cloned folder, so keep it. If you move the folder, run the script again.
+This builds a self-contained `Clue.app` into `~/Applications` and puts a shortcut on your Desktop. You can move or delete the cloned folder afterward. Contributors who want code changes to take effect on restart without rebuilding can run `./mac/kur.sh --dev` instead.
 
 **Update:** run `git pull` and `./mac/kur.sh`, then quit Clue and open it again.
 

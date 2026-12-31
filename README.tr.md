@@ -38,7 +38,7 @@ cd clue
 ./mac/kur.sh
 ```
 
-`Clue.app`, `~/Applications` içine kurulur ve indirdiğin klasörden çalışır. Klasör taşınırsa yeniden kur.
+`Clue.app`, sunucu ve sayfa dosyalarını içinde taşıyarak `~/Applications` içine kurulur; klonladığın klasöre artık bağımlı değildir. Klonlanan klasörden doğrudan çalıştırmak isteyen geliştiriciler `./mac/kur.sh --dev` kullanabilir.
 
 Arayüz Türkçe ve İngilizce. Sistem dilini izler, Genel bakış sayfasının sağ üstünden değişir.
 
