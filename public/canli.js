@@ -173,6 +173,7 @@ export function canliHarita(tuval, ctx) {
       n.tikla = () => tost(cevir('outsideAgent', { name: motorAdi(m.motor) }));
     } else if (n.tur === 'grup') {
       n.e = h('div.dg.grup' + (n.ajanlar.size ? '' : '.bosta'), { tabIndex: 0, role: 'button', title: K.acik.has(n.k) ? cevir('close') : cevir('showContents') }, n.hafiza ? ikon('beyin') : ctx.simge(`${ctx.alan(n.l[0].alan).kok}/${n.ad}`, 'klasor'), h('span.t', n.ad), h('span.sy', n.l.length));
+      n.e.setAttribute('aria-expanded', String(K.acik.has(n.k)));
       n.tikla = () => { K.acik.has(n.k) ? K.acik.delete(n.k) : K.acik.add(n.k); sakla(); guncelle(); };
     } else {
       const b = [...K.ajan].some((a) => D().ajanlar[a][n.d.yol]?.d === 'bastan');
@@ -186,7 +187,7 @@ export function canliHarita(tuval, ctx) {
       for (const a of K.ajan) {
         const durum = D().ajanlar[a][n.d.yol]?.d;
         const ad = { bastan: 'alwaysReads', yol: 'onDemandTitle', klasor: 'onDemandTitle', gizli: 'hiddenTitle' }[durum];
-        if (durum) bilgi.push(ctx.alan(a).ad + ': ' + cevir(ad || 'unknownTitle'));
+        bilgi.push(ctx.alan(a).ad + ': ' + cevir(ad || 'unknownTitle'));
       }
       if (!n.d.hafiza) bilgi.push(cevir('mapVisibility'));
     }
@@ -210,6 +211,7 @@ export function canliHarita(tuval, ctx) {
     if (!canliMi) return;
     const odak = [...N.values()].find((n) => n.e === document.activeElement)?.k
       ?? (seciliKart?.contains(document.activeElement) ? seciliKart.dataset.dugum : null);
+    const sira = odak ? [...N.keys()].indexOf(odak) : -1;
     const [d, i] = kur(); yerlestir(d);
     N = d; E = i; kes.hidden = true; kesIp = null; kartKapat();
     const parca = svg('g'), ust_ = svg('g');
@@ -224,7 +226,11 @@ export function canliHarita(tuval, ctx) {
     doldur(dunya, suslerCiz([...N.values()]), ipler, [...N.values()].map((n) => { koy(n); return n.e; }), gezinti, kes);
     for (const p of parcalar) p.nokta && ust_.append(p.nokta);
     eylemCiz(); yakCiz(); halCiz();
-    if (odak) N.get(odak)?.e.focus({ preventScroll: true });
+    if (odak) {
+      const hedef = N.get(odak) ?? [...N.values()][Math.min(sira, N.size - 1)];
+      if (hedef && hedef.k !== odak) odakla(hedef.k);
+      (hedef?.e ?? ust.querySelector('button'))?.focus({ preventScroll: true });
+    }
   }
   function halCiz() {
     for (const m of disAjan) { const n = N.get(m.k); if (!n) continue; n.e.classList.toggle('calisiyor', m.durum === 'calisiyor'); n.ad.textContent = m.model ? modelAdi(m.model) : motorAdi(m.motor); n.yazi.textContent = cevir(m.durum === 'calisiyor' ? 'workingIn' : 'openIn', { place: (m.alan && ctx.alan(m.alan)?.ad) || m.klasor }); }
